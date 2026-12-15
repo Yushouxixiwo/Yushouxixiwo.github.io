@@ -1,0 +1,156 @@
+/* ==========================================================================
+   Design Tokens & Theme Moods — Harmonized Soft-Contrast Violet × Sage Green
+   Tuned for comfortable eye-feel on large monitors (no harsh black/white glare)
+   ========================================================================== */
+
+:root {
+  /* Typography — Crisp Webfonts (Noto Serif SC + Noto Sans SC banish Microsoft YaHei) */
+  --font-serif: 'Instrument Serif', 'Noto Serif SC', 'Songti SC', Georgia, serif;
+  --font-display: 'Fredoka', 'Noto Sans SC', 'Plus Jakarta Sans', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Noto Sans SC', Consolas, monospace;
+  --font-hand: 'Caveat', 'Noto Serif SC', cursive;
+
+  /* Spacing & Radii */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Silky Motion Curves (Expo-Out & Soft Spring) */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
+
+  /* Layout — Fluid Widescreen Ready */
+  --rail-width: 248px;
+  --container-max: 1640px;
+}
+
+/* 1. 紫绿 (Default — Velvety Violet Rail + Soft Stone Canvas + Muted Lavender Board + Calm Sage Green) */
+:root,
+[data-theme="paper"] {
+  --bg: #E2E0DD;
+  --bg-gradient: none;
+  --bg-elevated: #F5F3F0;
+  --surface: #F5F3F0;
+  --surface-tint: #C7B9D4;
+  --surface-glass: #F5F3F0;
+
+  /* Velvety Muted Violet Sidebar (softened from harsh dark violet) */
+  --rail-bg: #5E3D7E;
+  --rail-ink: #F4F2F7;
+  --rail-ink-muted: #D5CCE0;
+  --rail-border: #704F91;
+  --rail-hover: #6C498E;
+  --rail-active-bg: #667B6E;
+  --rail-active-ink: #F7FAF8;
+
+  /* Soft Muted Lavender Moodboard Stage */
+  --stage-bg: #C6B8D3;
+  --stage-dot: rgba(94, 61, 126, 0.28);
+
+  --ink: #2E2D33;
+  --ink-soft: #45434C;
+  --ink-muted: #686571;
+  --border: #CFCBC6;
+  --border-strong: #5E3D7E;
+
+  --accent-plum: #5E3D7E;
+  --accent-mauve: #C6B8D3;
+  --accent-green: #667B6E;
+  --accent-olive: #34323A;
+
+  --accent-rose: #5E3D7E;
+  --accent-rose-soft: #C6B8D3;
+  --accent-sky: #667B6E;
+  --accent-butter: #C6B8D3;
+
+  --shadow-sm: 0 4px 14px rgba(42, 38, 50, 0.06);
+  --shadow-card: 0 14px 32px rgba(42, 38, 50, 0.09);
+  --shadow-drag: 0 26px 52px rgba(42, 38, 50, 0.18);
+  --grain-opacity: 0;
+}
+
+/* 2. 翠紫 (Calm Sage-Pine Sidebar + Soft Lavender Canvas) */
+[data-theme="cloud"] {
+  --bg: #C9BCD6;
+  --bg-gradient: none;
+  --bg-elevated: #F5F3F0;
+  --surface: #F5F3F0;
+  --surface-tint: #E2E0DD;
+  --surface-glass: #F5F3F0;
+
+  --rail-bg: #586C60;
+  --rail-ink: #F4F8F5;
+  --rail-ink-muted: #D3E4DA;
+  --rail-border: #6B8274;
+  --rail-hover: #62786A;
+  --rail-active-bg: #5E3D7E;
+  --rail-active-ink: #F6F4F9;
+
+  --stage-bg: #E2E0DD;
+  --stage-dot: rgba(102, 123, 110, 0.28);
+
+  --ink: #2E2D33;
+  --ink-soft: #434542;
+  --ink-muted: #626561;
+  --border: #B3A5C1;
+  --border-strong: #586C60;
+
+  --accent-plum: #5E3D7E;
+  --accent-mauve: #C9BCD6;
+  --accent-green: #586C60;
+  --accent-olive: #34323A;
+
+  --accent-rose: #5E3D7E;
+  --accent-rose-soft: #586C60;
+  --accent-sky: #586C60;
+  --accent-butter: #C9BCD6;
+
+  --shadow-sm: 0 4px 14px rgba(42, 38, 50, 0.08);
+  --shadow-card: 0 14px 32px rgba(42, 38, 50, 0.11);
+  --shadow-drag: 0 26px 52px rgba(42, 38, 50, 0.2);
+  --grain-opacity: 0;
+}
+
+/* 3. 暗夜 (Soft Charcoal-Slate + Muted Violet & Sage Green) */
+[data-theme="dusk"] {
+  --bg: #26252B;
+  --bg-gradient: none;
+  --bg-elevated: #313038;
+  --surface: #302F37;
+  --surface-tint: #3D3B46;
+  --surface-glass: #302F37;
+
+  --rail-bg: #4C3166;
+  --rail-ink: #F2EFF6;
+  --rail-ink-muted: #C9BED6;
+  --rail-border: #5F427C;
+  --rail-hover: #5B3D78;
+  --rail-active-bg: #667B6E;
+  --rail-active-ink: #F5F9F7;
+
+  --stage-bg: #47584E;
+  --stage-dot: rgba(198, 184, 211, 0.25);
+
+  --ink: #ECEAEF;
+  --ink-soft: #D6D3DC;
+  --ink-muted: #ADA7B8;
+  --border: #42404B;
+  --border-strong: #C6B8D3;
+
+  --accent-plum: #C6B8D3;
+  --accent-mauve: #C6B8D3;
+  --accent-green: #7C9485;
+  --accent-olive: #5E3D7E;
+
+  --accent-rose: #C6B8D3;
+  --accent-rose-soft: #5E3D7E;
+  --accent-sky: #7C9485;
+  --accent-butter: #C6B8D3;
+
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.26);
+  --shadow-card: 0 14px 30px rgba(0, 0, 0, 0.34);
+  --shadow-drag: 0 26px 52px rgba(0, 0, 0, 0.48);
+  --grain-opacity: 0;
+}

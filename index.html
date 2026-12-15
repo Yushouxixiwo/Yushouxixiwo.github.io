@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>御手洗洗我 · Personal Archive</title>
+  <meta name="description" content="一个融合编辑排版、云朵画布与可拖拽灵感拼贴的个人风格网站。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <!-- Cool Prism Boot Preloader Overlay -->
+  <div class="intro-loader" id="intro-loader" aria-label="页面加载动效（点击可跳过）">
+    <div class="loader-prism-bg" aria-hidden="true">
+      <div class="loader-orb loader-orb--1"></div>
+      <div class="loader-orb loader-orb--2"></div>
+      <div class="loader-orb loader-orb--3"></div>
+    </div>
+    <div class="loader-card">
+      <div class="loader-brand-row">
+        <div class="loader-monogram" id="loader-monogram">御</div>
+        <div class="loader-meta">
+          <div class="loader-name" id="loader-name">御手洗洗我</div>
+          <div class="loader-role">AGENT WRANGLER · ARCHIVE</div>
+        </div>
+        <div class="loader-pct" id="loader-pct">00%</div>
+      </div>
+      <div class="loader-bar-track">
+        <div class="loader-bar-fill" id="loader-bar-fill"></div>
+      </div>
+      <div class="loader-foot-row">
+        <span class="loader-status" id="loader-status">BOOT // PERSONAL_ARCHIVE.SYS</span>
+        <span class="loader-skip">CLICK TO SKIP ↵</span>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="bg-cloud-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Creative Floating Dynamic Capsule Dock (Replaces stiff admin sidebar) -->
+    <header class="floating-dock-wrap" id="floating-dock-wrap">
+      <div class="floating-dock" role="navigation" aria-label="主导航胶囊">
+        <!-- Left: Avatar + Name (Clicks/Hovers open Agent Wrangler ID Pass) -->
+        <button
+          type="button"
+          class="dock-brand-btn"
+          id="dock-id-trigger"
+          aria-expanded="false"
+          aria-controls="agent-id-card"
+          title="展开饲养员电子工牌"
+        >
+          <div class="monogram-badge" id="rail-monogram">御</div>
+          <div class="dock-brand-copy">
+            <span class="dock-brand-name" id="rail-name">御手洗洗我</span>
+            <span class="dock-brand-sub">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="rail-role">Agent 饲养员</span>
+            </span>
+          </div>
+          <span class="dock-id-caret" aria-hidden="true">▾</span>
+        </button>
+
+        <span class="dock-divider" aria-hidden="true"></span>
+
+        <!-- Center: Liquid Sliding Pill Navigation -->
+        <nav class="dock-nav" id="dock-nav" aria-label="章节跳转">
+          <span class="dock-glider" id="dock-glider" aria-hidden="true"></span>
+          <a href="#intro" class="dock-link is-active" data-nav="intro">
+            <span class="dock-link-num">01</span><span>灵感台</span>
+          </a>
+          <a href="#works" class="dock-link" data-nav="works">
+            <span class="dock-link-num">02</span><span>饲养志</span>
+          </a>
+          <a href="#desk" class="dock-link" data-nav="desk">
+            <span class="dock-link-num">03</span><span>书桌</span>
+          </a>
+          <a href="#notes" class="dock-link" data-nav="notes">
+            <span class="dock-link-num">04</span><span>随笔</span>
+          </a>
+          <a href="#contact" class="dock-link" data-nav="contact">
+            <span class="dock-link-num">05</span><span>邮票</span>
+          </a>
+        </nav>
+
+        <span class="dock-divider" aria-hidden="true"></span>
+
+        <!-- Right: Scroll Ring + Quick Playbook Trigger & Mobile Toggle -->
+        <div class="dock-actions">
+          <button type="button" class="dock-cmd-btn" id="dock-playbook-btn" title="快捷键 Ctrl+K / ⌘K 打开实战手册">
+            <span>实战手册</span>
+            <kbd>⌘K</kbd>
+          </button>
+          <div class="dock-ring-wrap" title="页面阅读进度">
+            <svg class="dock-ring-svg" viewBox="0 0 36 36" aria-hidden="true">
+              <circle class="dock-ring-track" cx="18" cy="18" r="14"></circle>
+              <circle class="dock-ring-bar" id="dock-ring-bar" cx="18" cy="18" r="14"></circle>
+            </svg>
+            <span class="dock-ring-pct" id="dock-ring-pct">0%</span>
+          </div>
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-label="展开菜单">
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <!-- Popover: Tactile Agent Wrangler Lanyard ID Pass Card -->
+      <div class="agent-id-card" id="agent-id-card" aria-hidden="true">
+        <div class="id-lanyard-slot" aria-hidden="true"></div>
+        <div class="id-card-top">
+          <span class="id-serial">PASS // MITARAI · 2026</span>
+          <span class="live-clock" id="live-clock">Shanghai · --:--</span>
+        </div>
+        <div class="id-status-box">
+          <div class="id-status-label">CURRENTLY</div>
+          <div class="id-status-val" id="rail-status">Feeding Agents &amp; Tuning Kernels</div>
+        </div>
+        <!-- Interactive Mini Agent Feeder -->
+        <div class="id-feeder-box">
+          <div class="id-feeder-log" id="agent-pet-log">🤖 Agent 状态：等待投喂高质量算子契约…</div>
+          <div class="id-feeder-foot">
+            <span class="id-feeder-count" id="agent-feed-count">已投喂 0 次</span>
+            <button type="button" class="id-feed-btn" id="agent-feed-btn">⚡ 投喂饲料</button>
+          </div>
+        </div>
+        <div class="rail-socials" id="rail-socials"></div>
+      </div>
+
+      <!-- Mobile Floating Dropdown Menu -->
+      <nav class="mobile-drawer" id="mobile-drawer" aria-label="移动端导航">
+        <a href="#intro" class="rail-link" data-nav="intro"><span class="rail-link-num">01</span><span>Intro · 灵感台</span></a>
+        <a href="#works" class="rail-link" data-nav="works"><span class="rail-link-num">02</span><span>Archive · 饲养志</span></a>
+        <a href="#desk" class="rail-link" data-nav="desk"><span class="rail-link-num">03</span><span>Desk · 数字书桌</span></a>
+        <a href="#notes" class="rail-link" data-nav="notes"><span class="rail-link-num">04</span><span>Notes · 审美随笔</span></a>
+        <a href="#contact" class="rail-link" data-nav="contact"><span class="rail-link-num">05</span><span>Contact · 留一张邮票</span></a>
+      </nav>
+    </header>
+
+    <!-- Widescreen Minimalist Floating Magazine Spine (Left Margin Ruler) -->
+    <aside class="floating-spine" aria-label="章节刻度尺">
+      <div class="spine-track">
+        <div class="spine-fill" id="spine-fill"></div>
+      </div>
+      <a href="#intro" class="spine-node is-active" data-nav="intro">
+        <span class="spine-num">01</span>
+        <span class="spine-tip">灵感台</span>
+      </a>
+      <a href="#works" class="spine-node" data-nav="works">
+        <span class="spine-num">02</span>
+        <span class="spine-tip">饲养志</span>
+      </a>
+      <a href="#desk" class="spine-node" data-nav="desk">
+        <span class="spine-num">03</span>
+        <span class="spine-tip">数字书桌</span>
+      </a>
+      <a href="#notes" class="spine-node" data-nav="notes">
+        <span class="spine-num">04</span>
+        <span class="spine-tip">审美随笔</span>
+      </a>
+      <a href="#contact" class="spine-node" data-nav="contact">
+        <span class="spine-num">05</span>
+        <span class="spine-tip">留一张邮票</span>
+      </a>
+    </aside>
+
+    <main class="main-content">
+      <!-- 01 · Hero & Interactive Moodboard -->
+      <section id="intro" class="section hero-section">
+        <div class="hero-top">
+          <div class="hero-top-main">
+            <div class="hero-eyebrow" id="hero-eyebrow">PERSONAL ARCHIVE · EST. 2026</div>
+            <h1 class="hero-headline" id="hero-headline">
+              金鳞岂是池中物，一遇<em>风云</em>便化龙
+            </h1>
+            <p class="hero-sub-zh" id="hero-sub-zh">
+              把审美、算子与生活碎片，安放在一个只属于自己的角落。
+            </p>
+          </div>
+          <div class="hero-top-aside">
+            <div class="hero-spec-box">
+              <div class="hero-spec-row"><span>FOCUS</span><strong>AI Kernel &amp; Roofline</strong></div>
+              <div class="hero-spec-row"><span>TOPICS</span><strong>6×P0 + 3×P1 Math</strong></div>
+            </div>
+            <button type="button" class="hero-kb-cta" id="hero-open-kb-btn">
+              <span>打开算子数学知识库</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="moodboard-stage" id="moodboard-stage">
+          <div class="stage-toolbar">
+            <span class="stage-hint">✦ 桌面卡片可自由拖拽 · Drag to arrange</span>
+            <div class="stage-actions">
+              <button type="button" class="stage-reset-btn stage-fx-btn" id="replay-fx-btn">✦ 重播动效</button>
+              <button type="button" class="stage-reset-btn" id="reset-moodboard">Reset ↺</button>
+            </div>
+          </div>
+
+          <div class="moodboard-canvas-area" id="moodboard-canvas-area">
+            <!-- Card 1: Editorial Bio Note -->
+            <article class="desk-card card-bio-note" data-card="bio">
+              <div class="card-tape" aria-hidden="true"></div>
+              <div class="bio-note-head">
+                <span>INDEX CARD · 01</span>
+                <span id="bio-location">SHANGHAI</span>
+              </div>
+              <p class="bio-note-quote" id="bio-role-title">Design Engineer &amp; Creative Coder</p>
+              <p class="bio-note-body" id="bio-note-body"></p>
+            </article>
+
+            <!-- Card 2: Dreamy Cloud Signature Card -->
+            <article class="desk-card card-cloud-sig nb-reveal" data-card="cloud">
+              <canvas id="card-cloud-canvas" class="nb-media" aria-hidden="true"></canvas>
+              <div class="cloud-sig-overlay nb-media">
+                <div class="cloud-sig-script" id="cloud-signature">lin.</div>
+                <div class="cloud-sig-caption">SKYLINE ARCHIVE · VOL. 01</div>
+              </div>
+            </article>
+
+            <!-- Card 3: Poster Cutout Card (KATHERINE HU style) -->
+            <article class="desk-card card-poster-cutout nb-reveal" data-card="poster">
+              <div class="poster-top-meta">
+                <span>NO. 016</span>
+                <span id="poster-role-mini">CREATIVE STUDIO</span>
+              </div>
+              <div class="poster-stage nb-media">
+                <div class="poster-big-type" aria-hidden="true">
+                  <span class="poster-word" id="poster-first">LIN</span>
+                  <span class="poster-word poster-word--bottom" id="poster-last">YU</span>
+                </div>
+                <div class="poster-portrait-wrap" id="poster-portrait-wrap"></div>
+              </div>
+              <div class="poster-bottom-bar">
+                <div class="poster-mini-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span id="poster-handle">@linyu.studio</span>
+              </div>
+            </article>
+
+            <!-- Card 4: Handwritten Link Slip -->
+            <article class="desk-card card-link-slip" data-card="links">
+              <div class="link-slip-title">// Elsewhere</div>
+              <ul class="link-slip-list" id="quick-links-list"></ul>
+            </article>
+
+            <!-- Card 5: Interactive Vinyl Card -->
+            <article class="desk-card card-vinyl" data-card="vinyl" id="vinyl-card">
+              <div class="vinyl-disc-wrap">
+                <div class="vinyl-disc" aria-hidden="true"></div>
+              </div>
+              <div class="vinyl-info">
+                <div class="vinyl-kicker" id="vinyl-kicker">ON THE TURNTABLE</div>
+                <div class="vinyl-title" id="vinyl-title">Afternoon Clouds</div>
+                <div class="vinyl-artist" id="vinyl-artist">Lo-Fi Rhodes · 72 BPM</div>
+                <button type="button" class="vinyl-toggle-btn" id="vinyl-toggle-btn">
+                  <span id="vinyl-btn-icon">▶</span>
+                  <span id="vinyl-btn-text">Play Ambient</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 6: Operator Roofline Quick Study Card -->
+            <article class="desk-card card-kernel-mini" data-card="kernel">
+              <div class="kernel-mini-top">
+                <span>KERNEL NOTES</span>
+                <span>P0 · P1</span>
+              </div>
+              <div class="kernel-mini-eq">I = FLOPs / Bytes ≥ I*</div>
+              <p class="kernel-mini-desc">9 大算子优化数学专题：公式推导、分块图解与硬件上限清单。</p>
+              <button type="button" class="kernel-mini-btn" id="desk-open-kb-btn">进入学习回顾 →</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 · Agent Wrangler × Life × Reflections Archive -->
+      <section id="works" class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">02 / Agent Wrangler · Life · Reflections</div>
+            <h2 class="section-title">Agent 饲养员 · <em>生活日常</em> · 感悟</h2>
+            <p class="section-subtitle">从论文白皮书到极致性能算子实战、9 大数学知识库、Agent 饲养护栏与生活随记</p>
+          </div>
+          <div class="filter-pills" id="works-filters" role="tablist" aria-label="板块分类筛选"></div>
+        </div>
+        <div class="works-grid" id="works-grid"></div>
+      </section>
+
+      <!-- 03 · Desk / About -->
+      <section id="desk" class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">03 / My Desk</div>
+            <h2 class="section-title">关于我 &amp; <em>数字书桌</em></h2>
+            <p class="section-subtitle">最近在读什么、听什么，以及偏爱的色彩与工具</p>
+          </div>
+        </div>
+
+        <div class="desk-grid">
+          <div class="desk-panel">
+            <h3 class="panel-heading">About</h3>
+            <div class="desk-prose" id="desk-prose"></div>
+            <div class="timeline-list" id="desk-timeline"></div>
+          </div>
+
+          <div class="desk-right-stack">
+            <div class="desk-panel">
+              <h3 class="panel-heading">Currently</h3>
+              <div class="currently-grid" id="currently-grid"></div>
+            </div>
+
+            <div class="desk-panel">
+              <h3 class="panel-heading">Personal Palette &amp; Toolbox</h3>
+              <div class="palette-strip" id="palette-strip"></div>
+              <div style="height: 16px;"></div>
+              <div class="toolbox-wrap" id="toolbox-wrap"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 · Notes -->
+      <section id="notes" class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">04 / Field Notes</div>
+            <h2 class="section-title">审美观察与<em>随笔</em></h2>
+            <p class="section-subtitle">关于设计质感、独立网页与工具的碎片记录</p>
+          </div>
+        </div>
+        <div class="notes-list" id="notes-list"></div>
+      </section>
+
+      <!-- 05 · Contact & Interactive Stamp Guestbook -->
+      <section id="contact" class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">05 / Say Hello</div>
+            <h2 class="section-title">很高兴<em>认识你</em></h2>
+            <p class="section-subtitle">写信聊聊，或者在右边的空白明信片上盖一枚印章</p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div>
+              <div class="panel-heading">Direct Contact</div>
+              <a href="mailto:yushouxixiwo@gmail.com" class="contact-big-email" id="contact-email-link">
+                yushouxixiwo@gmail.com
+              </a>
+              <p class="section-subtitle" style="margin-top: 12px;">
+                欢迎交流设计、创意前端、独立项目或审美灵感。
+              </p>
+            </div>
+            <div class="contact-actions">
+              <button type="button" class="btn-primary" id="copy-email-btn">复制邮箱地址</button>
+              <a href="mailto:yushouxixiwo@gmail.com" class="btn-secondary" id="mailto-btn">打开邮件客户端 ↗</a>
+            </div>
+          </div>
+
+          <div class="stamp-pad">
+            <div class="stamp-toolbar">
+              <span class="panel-heading" style="margin: 0;">Guestbook Stamp Pad · 点击下方盖章</span>
+              <div class="stamp-picker" id="stamp-picker" role="group" aria-label="选择印章图案"></div>
+            </div>
+            <div class="stamp-canvas" id="stamp-canvas" tabindex="0" aria-label="访客印章明信片区域">
+              <span class="stamp-placeholder" id="stamp-placeholder">点按任意空白处盖上一枚小印章</span>
+            </div>
+            <div class="stamp-footer">
+              <span id="stamp-count">0 stamps collected locally</span>
+              <button type="button" class="stamp-clear-btn" id="stamp-clear-btn">清空印章</button>
+            </div>
+          </div>
+        </div>
+
+        <footer class="site-colophon">
+          <span id="colophon-left">© 2026 Lin Yu · Static Archive</span>
+          <span>Zero server required · Ready for Cloudflare Pages / GitHub Pages</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Mood Switcher -->
+  <div class="mood-switcher" role="group" aria-label="切换网站情绪主题">
+    <button type="button" class="mood-btn is-active" data-theme-btn="paper">紫绿</button>
+    <button type="button" class="mood-btn" data-theme-btn="cloud">翠紫</button>
+    <button type="button" class="mood-btn" data-theme-btn="dusk">暗夜</button>
+  </div>
+
+  <!-- Detail Modal (for Works & Notes) -->
+  <div class="modal-backdrop" id="detail-modal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker" id="modal-kicker"></div>
+          <h3 class="modal-title" id="modal-title"></h3>
+        </div>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Knowledge Base & Roofline Calculator Wide Modal -->
+  <div class="modal-backdrop kb-modal-backdrop" id="kb-modal" aria-hidden="true">
+    <div class="kb-modal-dialog" role="dialog" aria-modal="true" aria-label="算子优化知识库">
+      <button type="button" class="modal-close kb-close-floating" id="kb-modal-close" aria-label="关闭知识库">✕</button>
+      <div id="kb-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./scripts/app.js"></script>
+</body>
+</html>
