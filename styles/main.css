@@ -712,7 +712,8 @@ body.has-deck-open .app-shell {
 }
 
 .hero-kb-cta {
-  width: 100%;
+  width: auto;
+  white-space: nowrap;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -4687,5 +4688,133 @@ body.is-entered .moodboard-stage .desk-card.is-dragging {
 
   .deck-spread {
     grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   Panoramic 12-Col Tiling, L1, Pipeline & Swimlane Bento Card + Hero CTA Pair
+   ========================================================================== */
+
+.hero-cta-pair {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.hero-kb-cta--sage {
+  background: #667B6E;
+}
+
+.hero-kb-cta--sage:hover {
+  background: #5E3D7E;
+}
+
+.bento-span-12 {
+  grid-column: span 12;
+}
+
+.bento-card--tiling {
+  background: #EAEFE9;
+  color: #27302B;
+}
+
+.tiling-bento-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.tiling-five-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tiling-mini-card {
+  text-align: left;
+  padding: 14px 15px;
+  border-radius: 16px;
+  background: #F7F8F6;
+  color: #2B2E2C;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  transition: transform 0.28s var(--ease-out), background-color 0.22s, color 0.22s, box-shadow 0.28s;
+}
+
+.tiling-mini-card:hover {
+  background: #583976;
+  color: #FFFFFF;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(42, 32, 56, 0.18);
+}
+
+.tmc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.tmc-idx {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1;
+  color: #583976;
+}
+
+.tiling-mini-card:hover .tmc-idx {
+  color: #DFD5EB;
+}
+
+.tmc-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #DFE7E2;
+  color: #495D51;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.tiling-mini-card:hover .tmc-tag {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+.tmc-title {
+  font-family: 'Noto Serif SC', var(--font-serif);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.38;
+}
+
+.tmc-hint {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #67726B;
+  line-height: 1.4;
+}
+
+.tiling-mini-card:hover .tmc-hint {
+  color: #D9D1E4;
+}
+
+@media (max-width: 1180px) {
+  .tiling-five-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .tiling-five-grid,
+  .hero-cta-pair {
+    grid-template-columns: 1fr;
+    flex-direction: column;
   }
 }

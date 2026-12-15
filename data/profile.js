@@ -113,6 +113,29 @@ export const PROFILE = {
       featured: false
     },
     {
+      id: "tiling-pipeline-tail-guide",
+      year: "T1 – T5",
+      category: "Agent 饲养员",
+      action: "tiling-guide",
+      title: "Tiling 分块 · 占满 L1 · 排好流水 · 消除拖尾与看懂泳道图",
+      subtitle: "L1 双缓冲 90% 账本 → 三级垂直重叠 → 破除波次/几何双拖尾 → 4 步读懂 Profiler 泳道图",
+      summary:
+        "专门针对算子调优最核心的手艺活：块切多大能吃满 L1 又留足双缓冲？怎么消灭 24 核跑 25 块的尾波空转与非对齐尾块异常？拿到密密麻麻的流水泳道图怎么 30 秒看出病根？",
+      story:
+        "点击任意 T1–T5 卡片直达对应分镜图解与公式。",
+      role: "Tiling & Pipeline Masterclass",
+      stack: ["L1/UB 双缓冲账本", "Wave & 几何防拖尾", "泳道图 4 步诊断"],
+      highlights: [
+        "T1 占满 L1 账本：双缓冲 ≤ 90% 容量红线 + 正方形最小周长面积比",
+        "T2 排满流水线：T_Cube ≈ T_MTE2 平衡与细粒度点对点同步",
+        "T3/T4 消除双拖尾：Split-K / Stream-K 核数均摊 + 主尾无分支剥离与防 0×NaN",
+        "T5 看懂泳道图：主导泳道、斜楼梯伪流水、多核右端参差度、核间灰色断崖 4 步定位"
+      ],
+      links: [],
+      coverTheme: "sunset-clouds",
+      featured: false
+    },
+    {
       id: "operator-math-roofline",
       year: "P0 / P1",
       category: "Agent 饲养员",

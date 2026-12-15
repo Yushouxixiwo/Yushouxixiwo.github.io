@@ -1,5 +1,6 @@
 import { OPERATOR_MATH_TOPICS, ROOFLINE_CHEATSHEET } from "../data/operator-math.js";
 import { KERNEL_PLAYBOOK_ITEMS } from "../data/operator-playbook.js";
+import { TILING_PIPELINE_ITEMS } from "../data/operator-tiling.js";
 
 const MASTERY_STORAGE_KEY = "operator-math-mastery-v1";
 const STEP_CHECK_STORAGE_KEY = "operator-step-checks-v1";
@@ -59,6 +60,7 @@ export function createKnowledgeHub() {
       openOperatorMathHub() {},
       openRooflineModal() {},
       openPlaybookModal() {},
+      openTilingModal() {},
       getMasteredCount: () => 0
     };
   }
@@ -68,10 +70,11 @@ export function createKnowledgeHub() {
 
   let masterySet = loadSet(MASTERY_STORAGE_KEY);
   let checkedSteps = loadSet(STEP_CHECK_STORAGE_KEY);
-  let currentMode = "playbook"; // "playbook" | "math" | "roofline"
+  let currentMode = "playbook"; // "playbook" | "tiling" | "math" | "roofline"
   let activePriority = "ALL";
   let activeTopicId = OPERATOR_MATH_TOPICS[0].id;
   let activePlaybookId = KERNEL_PLAYBOOK_ITEMS[0].id;
+  let activeTilingId = TILING_PIPELINE_ITEMS[0].id;
   let rooflineState = { ...ROOFLINE_CHEATSHEET.defaults };
   let flipDirection = "next"; // "next" | "prev" | "none"
   let lastFocused = null;
@@ -106,6 +109,7 @@ export function createKnowledgeHub() {
 
   function getActiveDeckItems() {
     if (currentMode === "playbook") return KERNEL_PLAYBOOK_ITEMS;
+    if (currentMode === "tiling") return TILING_PIPELINE_ITEMS;
     if (currentMode === "math") {
       return activePriority === "ALL"
         ? OPERATOR_MATH_TOPICS
@@ -114,20 +118,28 @@ export function createKnowledgeHub() {
     return [];
   }
 
+  function getActiveCardId() {
+    if (currentMode === "playbook") return activePlaybookId;
+    if (currentMode === "tiling") return activeTilingId;
+    return activeTopicId;
+  }
+
+  function setActiveCardId(id) {
+    if (currentMode === "playbook") activePlaybookId = id;
+    else if (currentMode === "tiling") activeTilingId = id;
+    else activeTopicId = id;
+  }
+
   function navigateDeckBy(delta) {
     if (currentMode === "roofline") return;
     const items = getActiveDeckItems();
     if (!items.length) return;
-    const activeId = currentMode === "playbook" ? activePlaybookId : activeTopicId;
+    const activeId = getActiveCardId();
     const idx = items.findIndex((x) => x.id === activeId);
     const nextIdx = idx + delta;
     if (nextIdx < 0 || nextIdx >= items.length) return;
     flipDirection = delta >= 0 ? "next" : "prev";
-    if (currentMode === "playbook") {
-      activePlaybookId = items[nextIdx].id;
-    } else {
-      activeTopicId = items[nextIdx].id;
-    }
+    setActiveCardId(items[nextIdx].id);
     renderStudio();
   }
 
@@ -148,11 +160,10 @@ export function createKnowledgeHub() {
       const items = getActiveDeckItems();
       const targetIdx = Number(e.key) - 1;
       if (items[targetIdx]) {
-        const curId = currentMode === "playbook" ? activePlaybookId : activeTopicId;
+        const curId = getActiveCardId();
         const curIdx = items.findIndex((x) => x.id === curId);
         flipDirection = targetIdx >= curIdx ? "next" : "prev";
-        if (currentMode === "playbook") activePlaybookId = items[targetIdx].id;
-        else activeTopicId = items[targetIdx].id;
+        setActiveCardId(items[targetIdx].id);
         renderStudio();
       }
     }
@@ -169,6 +180,9 @@ export function createKnowledgeHub() {
         <div class="deck-mode-tabs" role="tablist" aria-label="工作台模式切换">
           <button type="button" class="deck-mode-tab ${currentMode === "playbook" ? "is-active" : ""}" data-switch-mode="playbook">
             <span>⚡ 实战打榜手册</span><small>5</small>
+          </button>
+          <button type="button" class="deck-mode-tab ${currentMode === "tiling" ? "is-active" : ""}" data-switch-mode="tiling">
+            <span>🧩 Tiling 与排流水</span><small>5</small>
           </button>
           <button type="button" class="deck-mode-tab ${currentMode === "math" ? "is-active" : ""}" data-switch-mode="math">
             <span>📐 算子数学图谱</span><small>9</small>
@@ -206,12 +220,13 @@ export function createKnowledgeHub() {
 
   function buildDeckBodyHTML() {
     const isPlaybook = currentMode === "playbook";
+    const isTiling = currentMode === "tiling";
+    const isGuideMode = isPlaybook || isTiling;
     const items = getActiveDeckItems();
-    let activeId = isPlaybook ? activePlaybookId : activeTopicId;
+    let activeId = getActiveCardId();
     if (!items.some((x) => x.id === activeId) && items.length) {
       activeId = items[0].id;
-      if (isPlaybook) activePlaybookId = activeId;
-      else activeTopicId = activeId;
+      setActiveCardId(activeId);
     }
 
     const currentIdx = Math.max(0, items.findIndex((x) => x.id === activeId));
@@ -219,7 +234,7 @@ export function createKnowledgeHub() {
     const prevItem = currentIdx > 0 ? items[currentIdx - 1] : null;
     const nextItem = currentIdx < items.length - 1 ? items[currentIdx + 1] : null;
 
-    const isMastered = !isPlaybook && masterySet.has(item.id);
+    const isMastered = !isGuideMode && masterySet.has(item.id);
     const animClass =
       flipDirection === "prev"
         ? "deck-anim-prev"
@@ -227,25 +242,31 @@ export function createKnowledgeHub() {
         ? "deck-anim-next"
         : "";
 
-    const badgePrimary = isPlaybook ? item.badge : `${item.priority} CORE`;
-    const badgeSecondary = isPlaybook ? "KDA · Unique · LSTM 实战" : item.operators;
-    const eqTagPrefix = isPlaybook ? "RULE" : "EQ.";
-    const box1Title = isPlaybook ? "CORE LEVERAGE · 关键收益点" : "ARITHMETIC INTENSITY · 算术强度";
-    const box2Title = isPlaybook ? "FAILURE MODE · 典型翻车点" : "HARDWARE BOTTLENECK · 性能瓶颈";
-    const gateLabel = isPlaybook ? "HARD GATE · 红线" : "PITFALL · 避坑";
+    const badgePrimary = isGuideMode ? item.badge : `${item.priority} CORE`;
+    const badgeSecondary = isTiling
+      ? "L1 容量 · 双缓冲流水 · 消除拖尾 · 读泳道图"
+      : isPlaybook
+      ? "KDA · Unique · LSTM 实战"
+      : item.operators;
+    const eqTagPrefix = isGuideMode ? "RULE" : "EQ.";
+    const box1Title = isGuideMode ? "CORE LEVERAGE · 关键收益点" : "ARITHMETIC INTENSITY · 算术强度";
+    const box2Title = isGuideMode ? "FAILURE MODE · 典型翻车点" : "HARDWARE BOTTLENECK · 性能瓶颈";
+    const gateLabel = isGuideMode ? "HARD GATE · 红线" : "PITFALL · 避坑";
 
     return `
       <!-- Horizontal Filmstrip Navigation (No Stiff Left Sidebar!) -->
       <nav class="deck-filmstrip" aria-label="卡片胶片导航">
         ${items
           .map((entry, idx) => {
-            const globalIdx = isPlaybook
-              ? KERNEL_PLAYBOOK_ITEMS.indexOf(entry)
-              : OPERATOR_MATH_TOPICS.indexOf(entry);
-            const shortName = isPlaybook
-              ? SHORT_STAGE_LABELS[globalIdx] || entry.title
-              : SHORT_MATH_LABELS[globalIdx] || entry.title;
-            const done = !isPlaybook && masterySet.has(entry.id);
+            let shortName = entry.shortLabel || entry.title;
+            if (isPlaybook) {
+              const gIdx = KERNEL_PLAYBOOK_ITEMS.indexOf(entry);
+              shortName = SHORT_STAGE_LABELS[gIdx] || entry.title;
+            } else if (!isTiling) {
+              const gIdx = OPERATOR_MATH_TOPICS.indexOf(entry);
+              shortName = SHORT_MATH_LABELS[gIdx] || entry.title;
+            }
+            const done = !isGuideMode && masterySet.has(entry.id);
             return `
               <button
                 type="button"
@@ -283,12 +304,12 @@ export function createKnowledgeHub() {
             <div class="deck-col-visual">
               <div class="deck-card-meta">
                 <div class="deck-badges">
-                  <span class="kb-prio-badge ${!isPlaybook && item.priority === "P1" ? "kb-prio--p1" : "kb-prio--p0"}">${badgePrimary}</span>
+                  <span class="kb-prio-badge ${!isGuideMode && item.priority === "P1" ? "kb-prio--p1" : "kb-prio--p0"}">${badgePrimary}</span>
                   <span class="kb-op-chip">${badgeSecondary}</span>
                   <span class="kb-bound-chip">${item.boundType}</span>
                 </div>
                 ${
-                  !isPlaybook
+                  !isGuideMode
                     ? `<button type="button" class="kb-mastery-btn ${isMastered ? "is-mastered" : ""}" id="deck-toggle-mastery">
                         ${isMastered ? "✓ 已掌握" : "○ 标记掌握"}
                       </button>`
@@ -329,7 +350,7 @@ export function createKnowledgeHub() {
               <div class="deck-col-section">
                 <div class="kb-section-bar">
                   <span class="kb-sec-num">01</span>
-                  <span class="kb-sec-label">${isPlaybook ? item.keyFormulaTitle : "MATHEMATICAL FORMULATION · 核心公式推导"}</span>
+                  <span class="kb-sec-label">${isGuideMode ? item.keyFormulaTitle : "MATHEMATICAL FORMULATION · 核心公式推导"}</span>
                 </div>
                 <div class="kb-formula-grid">
                   ${item.formulas
@@ -561,13 +582,12 @@ export function createKnowledgeHub() {
     contentEl.querySelectorAll("[data-jump-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const items = getActiveDeckItems();
-        const curId = currentMode === "playbook" ? activePlaybookId : activeTopicId;
+        const curId = getActiveCardId();
         const curIdx = items.findIndex((x) => x.id === curId);
         const nextIdx = Number(btn.dataset.jumpIdx);
         if (curId === btn.dataset.jumpId) return;
         flipDirection = nextIdx >= curIdx ? "next" : "prev";
-        if (currentMode === "playbook") activePlaybookId = btn.dataset.jumpId;
-        else activeTopicId = btn.dataset.jumpId;
+        setActiveCardId(btn.dataset.jumpId);
         renderStudio();
       });
     });
@@ -673,6 +693,13 @@ export function createKnowledgeHub() {
     openPlaybookModal(stageId) {
       currentMode = "playbook";
       if (stageId) activePlaybookId = stageId;
+      flipDirection = "next";
+      renderStudio();
+      openBackdrop();
+    },
+    openTilingModal(tilingId) {
+      currentMode = "tiling";
+      if (tilingId) activeTilingId = tilingId;
       flipDirection = "next";
       renderStudio();
       openBackdrop();

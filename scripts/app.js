@@ -1,6 +1,7 @@
 import { PROFILE } from "../data/profile.js";
 import { OPERATOR_MATH_TOPICS } from "../data/operator-math.js";
 import { KERNEL_PLAYBOOK_ITEMS } from "../data/operator-playbook.js";
+import { TILING_PIPELINE_ITEMS } from "../data/operator-tiling.js";
 import { createCloudCanvas } from "./cloud-canvas.js";
 import { createVinylAudio } from "./audio-vinyl.js";
 import { initMoodboard } from "./moodboard.js";
@@ -251,6 +252,46 @@ function renderBentoCard(work) {
     `;
   }
 
+  // 2.5 Panoramic 12-Col Tiling, L1, Pipeline, Anti-Tail & Swimlane Reader Card
+  if (work.id === "tiling-pipeline-tail-guide") {
+    const subHints = [
+      "双缓冲容量 ≤90% · 正方形法则",
+      "MTE2/Cube/Vec 三层垂直重叠",
+      "防 24核25块空转 · Stream-K",
+      "主尾剥离 · 窄块Gather · 防0×NaN",
+      "看泳道 · 抓斜楼梯 · 抓右端长尾"
+    ];
+    return `
+      <article class="work-card bento-card bento-span-12 bento-card--tiling nb-reveal" data-work-id="${work.id}" tabindex="0" role="button" aria-label="${work.title}">
+        <div class="bento-inner nb-media">
+          <div class="tiling-bento-head">
+            <div>
+              <span class="bento-kicker-sage">🧩 TILING &amp; PIPELINE MASTERCLASS · 分块、流水与防拖尾专题</span>
+              <h3 class="bento-card-title" style="margin-top:4px;">${work.title}</h3>
+              <p class="bento-compact-desc" style="max-width:78ch;">${work.summary}</p>
+            </div>
+            <span class="bento-cta-pill">打开 5 张深度图解 ↗</span>
+          </div>
+
+          <div class="tiling-five-grid" aria-label="点击直达对应 Tiling 与看流水图专题">
+            ${TILING_PIPELINE_ITEMS.map(
+              (item, idx) => `
+              <button type="button" class="tiling-mini-card" data-open-tiling="${item.id}">
+                <div class="tmc-top">
+                  <span class="tmc-idx">${item.index}</span>
+                  <span class="tmc-tag">${item.shortLabel}</span>
+                </div>
+                <div class="tmc-title">${item.title}</div>
+                <div class="tmc-hint">${subHints[idx] || item.boundType}</div>
+              </button>
+            `
+            ).join("")}
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
   // 3. 9-Topic Operator Math Clickable Matrix Card (8 cols)
   if (work.id === "operator-math-roofline") {
     const mastered = knowledgeHub ? knowledgeHub.getMasteredCount() : 0;
@@ -449,6 +490,13 @@ function renderWorksSection() {
     });
   });
 
+  gridEl.querySelectorAll("[data-open-tiling]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (knowledgeHub) knowledgeHub.openTilingModal(btn.dataset.openTiling);
+    });
+  });
+
   // Whole-card click fallback
   gridEl.querySelectorAll(".work-card").forEach((card) => {
     const open = () => {
@@ -456,6 +504,8 @@ function renderWorksSection() {
       if (!work) return;
       if (work.action === "kernel-playbook" && knowledgeHub) {
         knowledgeHub.openPlaybookModal();
+      } else if (work.action === "tiling-guide" && knowledgeHub) {
+        knowledgeHub.openTilingModal();
       } else if (work.action === "operator-math-hub" && knowledgeHub) {
         knowledgeHub.openOperatorMathHub();
       } else if (work.action === "roofline-calc" && knowledgeHub) {
@@ -1035,6 +1085,11 @@ function bootstrap() {
       btn.addEventListener("click", () => knowledgeHub.openOperatorMathHub());
     }
   });
+
+  const heroTilingBtn = el("hero-open-tiling-btn");
+  if (heroTilingBtn) {
+    heroTilingBtn.addEventListener("click", () => knowledgeHub.openTilingModal());
+  }
   renderWorksSection();
   renderDeskSection();
   renderNotesSection();
