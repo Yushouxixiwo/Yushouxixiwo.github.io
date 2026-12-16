@@ -4818,3 +4818,143 @@ body.is-entered .moodboard-stage .desk-card.is-dragging {
     flex-direction: column;
   }
 }
+
+/* ==========================================================================
+   Dusk (暗夜) Theme Harmonized Surface & Contrast Refinements
+   ========================================================================== */
+
+[data-theme="dusk"] .filter-pill.is-active,
+[data-theme="dusk"] .btn-primary {
+  background: #644286;
+  border-color: #77529C;
+  color: #F6F4F9;
+}
+
+[data-theme="dusk"] .card-poster-cutout {
+  background: #EDEAF2;
+}
+
+[data-theme="dusk"] .bento-card--tiling {
+  background: #2C3530;
+  color: #EAF0EC;
+}
+
+[data-theme="dusk"] .bento-card--tiling .bento-card-title {
+  color: #F1F6F3;
+}
+
+[data-theme="dusk"] .bento-card--tiling .bento-compact-desc {
+  color: #C2CFC6;
+}
+
+[data-theme="dusk"] .bento-card--tiling .bento-kicker-sage {
+  color: #9FB6A6;
+}
+
+[data-theme="dusk"] .tiling-mini-card {
+  background: #36413B;
+  color: #EDF3EF;
+}
+
+[data-theme="dusk"] .tiling-mini-card .tmc-idx {
+  color: #CBBCE0;
+}
+
+[data-theme="dusk"] .tiling-mini-card .tmc-tag {
+  background: rgba(154, 176, 162, 0.2);
+  color: #C9DCD0;
+}
+
+[data-theme="dusk"] .tiling-mini-card .tmc-hint {
+  color: #AAB9AF;
+}
+
+[data-theme="dusk"] .tiling-mini-card:hover {
+  background: #583976;
+  color: #FFFFFF;
+}
+
+[data-theme="dusk"] .mini-roofline-box {
+  background: #25242B;
+}
+
+[data-theme="dusk"] .mini-roofline-svg line[stroke="#CFCBC6"] {
+  stroke: #4E4B59;
+}
+
+[data-theme="dusk"] .mini-roofline-svg line[stroke="#5E3D7E"] {
+  stroke: #B79FD3;
+}
+
+[data-theme="dusk"] .mini-roofline-svg line[stroke="#667B6E"] {
+  stroke: #8DA897;
+}
+
+[data-theme="dusk"] .mini-roofline-svg text {
+  fill: #D5D0DF;
+}
+
+[data-theme="dusk"] .roof-mini-preset {
+  background: #3B3944;
+  color: #EAE7F0;
+}
+
+[data-theme="dusk"] .roof-mini-preset:hover {
+  background: #644286;
+  color: #FFFFFF;
+}
+
+[data-theme="dusk"] .bento-chip-sage {
+  background: rgba(124, 148, 133, 0.22);
+  color: #BDD2C4;
+}
+
+[data-theme="dusk"] .math-matrix-cell {
+  background: #3A3843;
+  color: #ECEAEF;
+}
+
+[data-theme="dusk"] .math-matrix-cell .mm-idx {
+  color: #C9BBE0;
+}
+
+[data-theme="dusk"] .math-matrix-cell:hover {
+  background: #5E3D7E;
+  color: #FFFFFF;
+}
+
+[data-theme="dusk"] .bento-card--lifestyle {
+  background: #383244;
+  color: #F0ECF6;
+}
+
+[data-theme="dusk"] .bento-card--lifestyle .bento-card-title,
+[data-theme="dusk"] .bento-card--lifestyle .work-open-cue {
+  color: #F4F0FA;
+}
+
+[data-theme="dusk"] .bento-card--lifestyle .bento-compact-desc,
+[data-theme="dusk"] .bento-card--lifestyle .bento-kicker-muted {
+  color: #C7BFD4;
+}
+
+[data-theme="dusk"] .bento-card--quote {
+  background: #2D3833;
+  color: #EBF2EE;
+}
+
+[data-theme="dusk"] .bento-card--quote .bento-pull-quote,
+[data-theme="dusk"] .bento-card--quote .quote-card-title,
+[data-theme="dusk"] .bento-card--quote .work-open-cue {
+  color: #EFF5F1;
+}
+
+[data-theme="dusk"] .bento-card--quote .bento-kicker-sage,
+[data-theme="dusk"] .bento-card--quote .bento-quote-mark {
+  color: #9AB0A2;
+}
+
+[data-theme="dusk"] .bento-card--quote .tag-pill--sage {
+  background: rgba(154, 176, 162, 0.18);
+  color: #D7E5DC;
+}

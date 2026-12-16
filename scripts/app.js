@@ -11,7 +11,7 @@ import { createKnowledgeHub } from "./knowledge-modal.js";
 let fxController = null;
 let knowledgeHub = null;
 
-const THEME_STORAGE_KEY = "personal-site-theme";
+const THEME_STORAGE_KEY = "personal-site-theme-v2";
 const STAMP_STORAGE_KEY = "personal-site-stamps-v1";
 const STAMP_CHOICES = ["✦", "☕", "✿", "♪", "♡"];
 
@@ -785,9 +785,9 @@ function initThemeSwitcher(bgCloud) {
   const buttons = document.querySelectorAll("[data-theme-btn]");
   const saved = (() => {
     try {
-      return window.localStorage.getItem(THEME_STORAGE_KEY) || "paper";
+      return window.localStorage.getItem(THEME_STORAGE_KEY) || "dusk";
     } catch {
-      return "paper";
+      return "dusk";
     }
   })();
 

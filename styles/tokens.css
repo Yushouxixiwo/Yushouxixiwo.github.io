@@ -26,8 +26,7 @@
   --container-max: 1640px;
 }
 
-/* 1. 紫绿 (Default — Velvety Violet Rail + Soft Stone Canvas + Muted Lavender Board + Calm Sage Green) */
-:root,
+/* 1. 紫绿 (Velvety Violet Rail + Soft Stone Canvas + Muted Lavender Board + Calm Sage Green) */
 [data-theme="paper"] {
   --bg: #E2E0DD;
   --bg-gradient: none;
@@ -113,7 +112,8 @@
   --grain-opacity: 0;
 }
 
-/* 3. 暗夜 (Soft Charcoal-Slate + Muted Violet & Sage Green) */
+/* 3. 暗夜 (Default — Soft Charcoal-Slate + Muted Violet & Sage Green) */
+:root,
 [data-theme="dusk"] {
   --bg: #26252B;
   --bg-gradient: none;
